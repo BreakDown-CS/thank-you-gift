@@ -24,6 +24,9 @@ body{display:flex;flex-direction:column}
 @keyframes bob{50%{transform:translateY(-5px)}}
 .stage .note{position:absolute;left:50%;top:6%;width:min(88%,400px);transform:translate(-50%,55%) scale(.4);opacity:0;transition:transform .8s .35s cubic-bezier(.2,1.3,.4,1),opacity .4s .35s;z-index:4;pointer-events:none}
 .open .stage .note{transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}
+.btn.shuffle{margin:12px auto 0;min-height:40px;font-size:15px}
+.open .btn.shuffle{display:none}
+#lid,.stage svg>rect{transition:fill .3s}
 .btn.again{display:none;margin:14px auto 0}
 .open .btn.again{display:inline-flex}
 .confetti{position:absolute;left:50%;top:42%;width:0;height:0;z-index:5;pointer-events:none}
@@ -43,11 +46,7 @@ body{display:flex;flex-direction:column}
     <div class="stage" id="stage">
       <svg viewBox="0 0 400 360" aria-hidden="true">
         <defs>
-          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-            <rect width="22" height="22" fill="var(--paper)"/>
-            <circle cx="6" cy="6" r="3" fill="#fff" opacity=".55"/>
-            <circle cx="17" cy="17" r="3" fill="var(--paper2)"/>
-          </pattern>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"></pattern>
           <linearGradient id="shade" x1="0" x2="1">
             <stop offset="0" stop-color="#000" stop-opacity="0"/>
             <stop offset="1" stop-color="#000" stop-opacity=".22"/>
@@ -84,6 +83,7 @@ body{display:flex;flex-direction:column}
       <div class="confetti" id="confetti"></div>
     </div>
     <p class="hint">แตะเพื่อเปิด</p>
+    <button class="btn ghost shuffle" id="shuffleBtn" type="button">สุ่มกล่องใหม่</button>
     <button class="btn ghost again" id="againBtn" type="button">ปิดกล่องแล้วเปิดใหม่</button>
   </div>
 </section>
@@ -101,7 +101,38 @@ body{display:flex;flex-direction:column}
   const map = { to: 'nTo', msg: 'nMsg', from: 'nFrom' };
   for (const k in map) { const el = $(map[k]); el.textContent = card[k]; el.hidden = !card[k].trim(); }
 
-  const stage = $('stage'), conf = $('confetti');
+  // ลายและสีกล่องที่สุ่มได้: [กระดาษ, กระดาษเข้ม, ริบบิ้น, ริบบิ้นเงา]
+  const COLORS = [
+    ['#f7b8c8', '#e98ba5', '#f5bf3a', '#c98a12'],
+    ['#a8e6cf', '#6cc4a1', '#ff6f91', '#d94a6e'],
+    ['#a9d6f5', '#6aaee0', '#e84a5f', '#b8323f'],
+    ['#cdb8f0', '#a58ad9', '#f5bf3a', '#c98a12'],
+    ['#e84a5f', '#c23349', '#f5bf3a', '#c98a12'],
+    ['#ffd66b', '#f2b632', '#4a90d9', '#2f6fb0'],
+    ['#ffffff', '#e3d6dc', '#e84a5f', '#b8323f']
+  ];
+  const PATTERNS = [
+    { rot: 0, svg: '<rect width="22" height="22" fill="var(--paper)"/><circle cx="6" cy="6" r="3" fill="#fff" opacity=".55"/><circle cx="17" cy="17" r="3" fill="var(--paper2)"/>' },
+    { rot: 45, svg: '<rect width="22" height="22" fill="var(--paper)"/><rect width="8" height="22" fill="var(--paper2)"/><rect x="8" width="2" height="22" fill="#fff" opacity=".5"/>' },
+    { rot: 0, svg: '<rect width="22" height="22" fill="var(--paper)"/><rect width="11" height="22" fill="var(--paper2)" opacity=".5"/><rect width="22" height="11" fill="var(--paper2)" opacity=".5"/>' },
+    { rot: 0, svg: '<rect width="22" height="22" fill="var(--paper)"/><path d="M11 16 C4 11 6 5 11 8.5 C16 5 18 11 11 16Z" fill="var(--paper2)"/>' },
+    { rot: 0, svg: '<rect width="22" height="22" fill="var(--paper)"/><path d="M11 4 L12.8 9.2 L18 11 L12.8 12.8 L11 18 L9.2 12.8 L4 11 L9.2 9.2Z" fill="#fff" opacity=".7"/>' }
+  ];
+  const stage = $('stage'), conf = $('confetti'), pat = $('dots');
+  let lastC = -1, lastP = -1;
+  const pick = (len, last) => { let i; do { i = Math.floor(Math.random() * len); } while (len > 1 && i === last); return i; };
+  const shuffleBox = () => {
+    lastC = pick(COLORS.length, lastC); lastP = pick(PATTERNS.length, lastP);
+    const [p1, p2, r1, r2] = COLORS[lastC];
+    stage.style.setProperty('--paper', p1); stage.style.setProperty('--paper2', p2);
+    stage.style.setProperty('--gold', r1); stage.style.setProperty('--gold2', r2);
+    const p = PATTERNS[lastP];
+    pat.innerHTML = p.svg;
+    if (p.rot) pat.setAttribute('patternTransform', `rotate(${p.rot})`); else pat.removeAttribute('patternTransform');
+  };
+  shuffleBox();
+  $('shuffleBtn').addEventListener('click', shuffleBox);
+
   const colors = ['#f5bf3a', '#fff', '#f7b8c8', '#ff6f91', '#ffd25c', '#e98ba5'];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const burst = () => {
