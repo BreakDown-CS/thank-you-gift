@@ -1,0 +1,37 @@
+/* VOICE occasion, warm and tender, a personal thank-you
+   IDEA a wrapped gift box that opens to a handwritten thank-you card
+   PICTURE berry-paper box with gold ribbon; lid lifts, card rises, confetti
+   COLOUR deep berry ground, blush paper, gold ribbon, white card
+   TYPE Mali (hand-lettered, Thai) + Sarabun
+   LAYOUT card.html: one screen, title over the box; index.html: form beside live card, link below; phone stacks */
+:root{color-scheme:dark;--bg:#5c1430;--bg2:#7a1f3d;--ink:#fff3f5;--soft:#f4c6d2;--paper:#f7b8c8;--paper2:#e98ba5;--gold:#f5bf3a;--gold2:#c98a12;--card:#fffaf7;--cardink:#3d0d1f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Sarabun",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:700 clamp(32px,5.5vw,52px)/1.1 "Mali",cursive;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
+h2{font:700 clamp(22px,3vw,28px)/1.2 "Mali",cursive;margin:0 0 12px}
+.lead{margin:0 auto;max-width:34em;color:var(--soft)}
+
+/* the card */
+.note{position:relative;background:var(--card);color:var(--cardink);border-radius:14px;padding:22px 24px 20px;text-align:left;box-shadow:0 18px 0 -8px rgba(0,0,0,.18)}
+.note::before{content:"";position:absolute;inset:8px;border:1.5px dashed #e7a6b8;border-radius:9px;pointer-events:none}
+.note .to{font:700 20px "Mali",cursive;margin:0 0 6px;color:#a3214e}
+.note .msg{margin:0 0 12px;white-space:pre-line;font-size:16px;overflow-wrap:anywhere}
+.note .gift{margin:0 0 12px;font-size:14px;color:#7a3a52}
+.note .from{font:500 17px "Mali",cursive;text-align:right;margin:0}
+
+/* buttons and fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;font:700 16px "Mali",cursive;cursor:pointer;background:var(--gold);color:#3b2300;text-decoration:none}
+.btn:hover{background:#ffd25c}
+.btn:focus-visible{outline:3px solid var(--card);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--soft)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+label{display:block;font-weight:600;margin-bottom:6px;font-size:15px}
+input,textarea{width:100%;font:16px/1.5 "Sarabun",sans-serif;color:var(--cardink);background:var(--card);border:2px solid transparent;border-radius:10px;padding:10px 12px}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.status{font-size:15px;color:var(--gold);min-height:1.5em}
+@media(max-width:600px){.note{padding:18px 18px 16px}.note .msg{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เขียนการ์ดขอบคุณ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.top{background:radial-gradient(120% 90% at 80% 100%,var(--bg2),var(--bg) 70%)}
+.top .lead{margin:0;max-width:40em}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:start}
+.form{display:grid;gap:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.count{float:right;font-weight:400;color:var(--soft);font-size:13px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:var(--ink);font:500 15px "Sarabun",sans-serif;cursor:pointer}
+.chip:hover,.chip[aria-pressed=true]{background:var(--soft);color:var(--cardink)}
+.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.preview{position:sticky;top:20px}
+.preview .lbl{font:500 15px "Mali",cursive;color:var(--soft);margin:0 0 10px}
+.mini{display:block;width:96px;margin:-6px auto -14px;position:relative;z-index:1}
+.share{background:var(--bg2)}
+.linkrow{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.linkrow input{flex:1 1 320px;font-size:14px;color:#5a3344}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;align-items:center}
+.small{font-size:14px;color:var(--soft);margin:16px 0 0;max-width:46em}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.preview{position:static;order:-1}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<section class="band top">
+  <div class="wrap">
+    <h1>เขียนการ์ดขอบคุณ</h1>
+    <p class="lead">กรอกข้อความ แล้วสร้างลิงก์ส่งให้คนที่ให้ของขวัญ เขาจะได้เปิดกล่องและเห็นการ์ดของคุณ</p>
+    <div class="cols">
+      <form class="form" id="form" autocomplete="off">
+        <div class="two">
+          <div><label for="fTo">ส่งถึง</label><input id="fTo" placeholder="เช่น ถึง พี่มายด์"></div>
+          <div><label for="fFrom">ลงชื่อ</label><input id="fFrom" placeholder="เช่น รักและขอบคุณ, ต้นข้าว"></div>
+        </div>
+        <div><label for="fGift">ของขวัญที่ได้รับ <span class="count">ไม่บังคับ</span></label><input id="fGift" placeholder="เช่น ของขวัญ: แก้วกาแฟเซรามิกทำมือ"></div>
+        <div>
+          <label for="fMsg">ข้อความขอบคุณ <span class="count" id="msgCount"></span></label>
+          <div class="presets" id="presets" role="group" aria-label="ข้อความสำเร็จรูป" style="margin-bottom:10px"></div>
+          <textarea id="fMsg"></textarea>
+        </div>
+      </form>
+      <aside class="preview" aria-label="ตัวอย่างการ์ด">
+        <p class="lbl">ตัวอย่างการ์ดในกล่อง</p>
+        <svg class="mini" viewBox="0 0 120 60" aria-hidden="true">
+          <path d="M60 50 C44 18 18 26 28 42 C34 50 50 50 60 50Z" fill="var(--gold)"/>
+          <path d="M60 50 C76 18 102 26 92 42 C86 50 70 50 60 50Z" fill="var(--gold2)"/>
+          <ellipse cx="60" cy="49" rx="9" ry="7" fill="var(--gold)"/>
+        </svg>
+        <article class="note">
+          <p class="to" id="nTo"></p>
+          <p class="msg" id="nMsg"></p>
+          <p class="gift" id="nGift"></p>
+          <p class="from" id="nFrom"></p>
+        </article>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band share">
+  <div class="wrap">
+    <h2>ลิงก์สำหรับส่ง</h2>
+    <div class="linkrow">
+      <input id="link" readonly aria-label="ลิงก์การ์ด">
+      <button class="btn" id="copyBtn" type="button">คัดลอกลิงก์</button>
+    </div>
+    <div class="row">
+      <a class="btn ghost" id="openLink" href="card.html" target="_blank" rel="noopener">เปิดดูแบบที่เขาจะเห็น</a>
+      <button class="btn ghost" id="resetBtn" type="button">ล้างเป็นตัวอย่าง</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+    <p class="small">ข้อความทั้งหมดถูกเก็บไว้ในลิงก์เอง ไม่ได้ส่งไปเก็บที่เซิร์ฟเวอร์ ถ้าแก้ข้อความ ลิงก์จะเปลี่ยนตาม ให้คัดลอกลิงก์ใหม่ทุกครั้ง ข้อความที่เห็นตอนแรกเป็นตัวอย่าง</p>
+  </div>
+</section>
+
+<script src="codec.js"></script>
+<script>
+{
+  const KEY = 'thank-you-gift-draft-v2';
+  const PRESETS = [
+    { name: 'อบอุ่น', msg: CardCodec.SAMPLE.msg },
+    { name: 'วันเกิด', msg: 'ขอบคุณที่จำวันเกิดได้และตั้งใจเลือกของขวัญให้\nเป็นของขวัญที่ทำให้วันเกิดปีนี้พิเศษมากจริง ๆ' },
+    { name: 'สุภาพ', msg: 'ขอขอบพระคุณเป็นอย่างสูงสำหรับของขวัญที่มอบให้\nรู้สึกซาบซึ้งในน้ำใจและความปรารถนาดีครั้งนี้มาก' },
+    { name: 'สั้น ๆ น่ารัก', msg: 'ขอบคุณสำหรับของขวัญน้า ชอบมากกก\nเธอน่ารักที่สุดเลย' }
+  ];
+  const $ = id => document.getElementById(id);
+  const f = { to: $('fTo'), gift: $('fGift'), msg: $('fMsg'), from: $('fFrom') };
+  const n = { to: $('nTo'), gift: $('nGift'), msg: $('nMsg'), from: $('nFrom') };
+  for (const k in f) f[k].maxLength = CardCodec.LIMIT[k];
+
+  let data = { ...CardCodec.SAMPLE };
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) data = { ...data, ...s }; } catch (e) {}
+
+  const linkFor = d => new URL('card.html#' + CardCodec.encode(d), location.href).href;
+  const render = () => {
+    for (const k in n) { n[k].textContent = data[k]; n[k].hidden = !data[k].trim(); }
+    $('msgCount').textContent = `${data.msg.length}/${CardCodec.LIMIT.msg}`;
+    document.querySelectorAll('.chip').forEach((c, i) => c.setAttribute('aria-pressed', String(PRESETS[i].msg === data.msg)));
+    const url = linkFor(data);
+    $('link').value = url;
+    $('openLink').href = url;
+  };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} };
+  const fill = () => { for (const k in f) f[k].value = data[k]; };
+
+  $('presets').innerHTML = PRESETS.map((p, i) => `<button class="chip" type="button" data-i="${i}">${p.name}</button>`).join('');
+  $('presets').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    data.msg = PRESETS[+b.dataset.i].msg; f.msg.value = data.msg; save(); render();
+  });
+  for (const k in f) f[k].addEventListener('input', () => { data[k] = f[k].value; save(); render(); });
+  $('form').addEventListener('submit', e => e.preventDefault());
+
+  let t;
+  const setStatus = s => { $('status').textContent = s; clearTimeout(t); t = setTimeout(() => { $('status').textContent = ''; }, 2800); };
+  $('resetBtn').addEventListener('click', () => { data = { ...CardCodec.SAMPLE }; save(); fill(); render(); setStatus('กลับเป็นข้อความตัวอย่างแล้ว'); });
+  $('copyBtn').addEventListener('click', async () => {
+    if (!data.msg.trim()) { setStatus('ใส่ข้อความขอบคุณก่อนนะ'); f.msg.focus(); return; }
+    try { await navigator.clipboard.writeText($('link').value); setStatus('คัดลอกลิงก์แล้ว ส่งให้เขาได้เลย'); }
+    catch (e) { $('link').select(); setStatus('คัดลอกอัตโนมัติไม่ได้ กด Ctrl+C เพื่อคัดลอก'); }
+  });
+
+  fill(); render();
+}
+</script>
+</body>
+</html>
