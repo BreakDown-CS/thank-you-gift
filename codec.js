@@ -1,7 +1,7 @@
 // แปลงข้อความการ์ด <-> โค้ดสั้น ๆ ที่ต่อท้ายลิงก์ (#...) ไม่ต้องใช้ backend
 window.CardCodec = (() => {
-  const FIELDS = { t: 'to', g: 'gift', m: 'msg', f: 'from' };
-  const LIMIT = { to: 60, gift: 80, msg: 600, from: 60 };
+  const FIELDS = { t: 'to', m: 'msg', f: 'from' };
+  const LIMIT = { to: 60, msg: 600, from: 60 };
 
   const encode = card => {
     const short = {};
@@ -32,7 +32,6 @@ window.CardCodec = (() => {
 
   const SAMPLE = {
     to: 'ถึง พี่มายด์',
-    gift: 'ของขวัญ: แก้วกาแฟเซรามิกทำมือ',
     msg: 'ขอบคุณมากนะสำหรับของขวัญ ได้รับแล้วดีใจสุด ๆ เลย\nจะใช้ทุกเช้าแล้วนึกถึงพี่ทุกครั้งที่ชงกาแฟ',
     from: 'รักและขอบคุณ, ต้นข้าว'
   };

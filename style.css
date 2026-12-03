@@ -19,7 +19,6 @@ h2{font:700 clamp(22px,3vw,28px)/1.2 "Mali",cursive;margin:0 0 12px}
 .note::before{content:"";position:absolute;inset:8px;border:1.5px dashed #e7a6b8;border-radius:9px;pointer-events:none}
 .note .to{font:700 20px "Mali",cursive;margin:0 0 6px;color:#a3214e}
 .note .msg{margin:0 0 12px;white-space:pre-line;font-size:16px;overflow-wrap:anywhere}
-.note .gift{margin:0 0 12px;font-size:14px;color:#7a3a52}
 .note .from{font:500 17px "Mali",cursive;text-align:right;margin:0}
 
 /* buttons and fields */

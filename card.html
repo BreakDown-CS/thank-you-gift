@@ -79,7 +79,6 @@ body{display:flex;flex-direction:column}
       <article class="note" aria-live="polite">
         <p class="to" id="nTo"></p>
         <p class="msg" id="nMsg"></p>
-        <p class="gift" id="nGift"></p>
         <p class="from" id="nFrom"></p>
       </article>
       <div class="confetti" id="confetti"></div>
@@ -99,7 +98,7 @@ body{display:flex;flex-direction:column}
   const card = fromLink || CardCodec.SAMPLE;
   $('sample').hidden = !!fromLink;
 
-  const map = { to: 'nTo', gift: 'nGift', msg: 'nMsg', from: 'nFrom' };
+  const map = { to: 'nTo', msg: 'nMsg', from: 'nFrom' };
   for (const k in map) { const el = $(map[k]); el.textContent = card[k]; el.hidden = !card[k].trim(); }
 
   const stage = $('stage'), conf = $('confetti');

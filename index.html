@@ -42,7 +42,6 @@
           <div><label for="fTo">ส่งถึง</label><input id="fTo" placeholder="เช่น ถึง พี่มายด์"></div>
           <div><label for="fFrom">ลงชื่อ</label><input id="fFrom" placeholder="เช่น รักและขอบคุณ, ต้นข้าว"></div>
         </div>
-        <div><label for="fGift">ของขวัญที่ได้รับ <span class="count">ไม่บังคับ</span></label><input id="fGift" placeholder="เช่น ของขวัญ: แก้วกาแฟเซรามิกทำมือ"></div>
         <div>
           <label for="fMsg">ข้อความขอบคุณ <span class="count" id="msgCount"></span></label>
           <div class="presets" id="presets" role="group" aria-label="ข้อความสำเร็จรูป" style="margin-bottom:10px"></div>
@@ -59,7 +58,6 @@
         <article class="note">
           <p class="to" id="nTo"></p>
           <p class="msg" id="nMsg"></p>
-          <p class="gift" id="nGift"></p>
           <p class="from" id="nFrom"></p>
         </article>
       </aside>
@@ -94,8 +92,8 @@
     { name: 'สั้น ๆ น่ารัก', msg: 'ขอบคุณสำหรับของขวัญน้า ชอบมากกก\nเธอน่ารักที่สุดเลย' }
   ];
   const $ = id => document.getElementById(id);
-  const f = { to: $('fTo'), gift: $('fGift'), msg: $('fMsg'), from: $('fFrom') };
-  const n = { to: $('nTo'), gift: $('nGift'), msg: $('nMsg'), from: $('nFrom') };
+  const f = { to: $('fTo'), msg: $('fMsg'), from: $('fFrom') };
+  const n = { to: $('nTo'), msg: $('nMsg'), from: $('nFrom') };
   for (const k in f) f[k].maxLength = CardCodec.LIMIT[k];
 
   let data = { ...CardCodec.SAMPLE };
